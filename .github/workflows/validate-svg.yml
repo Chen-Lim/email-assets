@@ -1,0 +1,28 @@
+name: Validate SVG Files
+
+on:
+  push:
+    paths:
+      - '**.svg'
+  pull_request:
+    paths:
+      - '**.svg'
+
+jobs:
+  validate-svg:
+    name: Check SVGs are not damaged
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install xmllint
+        run: sudo apt-get install -y libxml2-utils
+
+      - name: Validate SVG files
+        run: |
+          chmod +x scripts/validate-svg.sh
+          bash scripts/validate-svg.sh
